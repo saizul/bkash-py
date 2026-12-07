@@ -1,0 +1,15 @@
+{
+  "paymentId": "TR0011NaM01uE1789885888970",
+  "trxId": "DIK20PG0H4",
+  "transactionStatus": "Completed",
+  "amount": "2.90",
+  "currency": "BDT",
+  "intent": "sale",
+  "paymentExecuteTime": "2026-09-20T12:34:11:929 GMT+0600",
+  "merchantInvoiceNumber": "test001",
+  "subMerchantName": "Test",
+  "payerType": "Customer",
+  "payerReference": "TEST001ABC",
+  "payerAccount": "01770618575",
+  "maxRefundableAmount": "2.90"
+}

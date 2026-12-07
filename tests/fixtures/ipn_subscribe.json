@@ -1,0 +1,12 @@
+{
+  "Type": "SubscriptionConfirmation",
+  "MessageId": "165545c9-2a5c-472c-8dfz-7ff2be2b3b1b",
+  "Token": "2336412f37fb",
+  "TopicArn": "arn:aws:sns:ap-southeast-1:123456789012:bpt_test",
+  "Message": "You have chosen to subscribe to the topic.",
+  "SubscribeURL": "https://sns.ap-southeast-1.amazonaws.com/?Action=ConfirmSubscription&TopicArn=arn:aws:sns:ap-southeast-1:123456789012:bpt_test&Token=2336412f37fb",
+  "Timestamp": "2026-10-06T12:00:00.000Z",
+  "SignatureVersion": "1",
+  "Signature": "c2ln",
+  "SigningCertURL": "https://sns.ap-southeast-1.amazonaws.com/x.pem"
+}

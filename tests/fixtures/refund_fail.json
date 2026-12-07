@@ -1,0 +1,6 @@
+{
+  "internalCode": "refund_amount_exceed_payment_amount",
+  "externalCode": "2072",
+  "errorMessageEn": "Refund amount not valid",
+  "errorMessageBn": null
+}

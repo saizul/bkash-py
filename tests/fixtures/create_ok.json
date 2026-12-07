@@ -1,0 +1,15 @@
+{
+  "paymentId": "TR0011NaM01uE1789885888970",
+  "bkashURL": "https://sandbox.payment.bkash.com/?paymentId=TR0011NaM01uE1789885888970&hash=abc&mode=0011&apiVersion=v2/",
+  "callbackURL": "https://shop.saizul.com/bkash/callback",
+  "successCallbackURL": "https://shop.saizul.com/bkash/callback?paymentID=TR0011NaM01uE1789885888970&status=success&signature=vwJk5FkL4i",
+  "failureCallbackURL": "https://shop.saizul.com/bkash/callback?paymentID=TR0011NaM01uE1789885888970&status=failure&signature=vwJk5FkL4i",
+  "cancelledCallbackURL": "https://shop.saizul.com/bkash/callback?paymentID=TR0011NaM01uE1789885888970&status=cancel&signature=vwJk5FkL4i",
+  "amount": "2.90",
+  "intent": "sale",
+  "currency": "BDT",
+  "paymentCreateTime": "2026-09-20T12:31:28:970 GMT+0600",
+  "transactionStatus": "Initiated",
+  "merchantInvoiceNumber": "test001",
+  "signature": "vwJk5FkL4i"
+}

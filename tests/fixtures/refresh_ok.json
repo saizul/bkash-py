@@ -1,0 +1,8 @@
+{
+  "statusCode": "0000",
+  "statusMessage": "Successful",
+  "token_type": "Bearer",
+  "id_token": "id-token-2",
+  "refresh_token": "refresh-token-2",
+  "expires_in": 3600
+}

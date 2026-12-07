@@ -1,0 +1,15 @@
+{
+  "paymentId": "TR0011yCZV4Mv1789893403885",
+  "verificationStatus": "Complete",
+  "payerReference": "TEST001ABC",
+  "payerAccount": "01770618575",
+  "payerType": "Customer",
+  "paymentCreateTime": "2026-09-20T14:36:43:885 GMT+0600",
+  "amount": "20.00",
+  "currency": "BDT",
+  "intent": "sale",
+  "merchantInvoice": "test001",
+  "transactionStatus": "Initiated",
+  "subMerchantName": "Test",
+  "maxRefundableAmount": "20.00"
+}

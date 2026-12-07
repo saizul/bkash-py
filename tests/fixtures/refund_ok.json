@@ -1,0 +1,11 @@
+{
+  "originalTrxId": "DIK80PG0SO",
+  "refundTrxId": "DIK50PG0VX",
+  "refundTransactionStatus": "Completed",
+  "originalTrxAmount": "20",
+  "refundAmount": "10.00",
+  "currency": "BDT",
+  "completedTime": "2026-09-20T14:47:03:555 GMT+0600",
+  "sku": "PROD9024",
+  "reason": "Wrong Product Received"
+}

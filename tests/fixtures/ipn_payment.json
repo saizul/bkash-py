@@ -1,0 +1,10 @@
+{
+  "Type": "Notification",
+  "MessageId": "20d48143-6af4-571d-b7cb-d211e6a2ac69",
+  "TopicArn": "arn:aws:sns:ap-southeast-1:354285753755:bpt_01929918365",
+  "Message": "{\"debitMSISDN\": \"01810189645\", \"creditOrganizationName\": \"TestCheckout\", \"creditShortCode\": \"01929918365\", \"dateTime\": \"20261006123234\", \"trxID\": \"DIN40PHBFG\", \"transactionStatus\": \"Completed\", \"transactionType\": \"10002294\", \"transactionReference\": \"PGW_CPS_TR0011ZrVrq3I1791268315506\", \"currency\": \"BDT\", \"amount\": \"20.00\", \"serviceFee\": \"0.0\", \"merchantInvoiceNumber\": \"INV-1001\"}",
+  "Timestamp": "2026-10-06T12:32:34.236Z",
+  "SignatureVersion": "1",
+  "Signature": "c2lnbmF0dXJl",
+  "SigningCertURL": "https://sns.ap-southeast-1.amazonaws.com/SimpleNotificationService-ac565b8b1a6c5d002d285f9598aa1d9b.pem"
+}
