@@ -39,11 +39,11 @@ Python 3.10+, no runtime dependencies. The import name is `bkash`.
 from bkash import BkashClient, FileTokenStore
 
 client = BkashClient(
-    app_key="...",            # from bKash
+    app_key="...",  # from bKash
     app_secret="...",
     username="...",
     password="...",
-    sandbox=True,             # https://tokenized.sandbox.bka.sh/v2/tokenized-checkout/
+    sandbox=True,  # https://tokenized.sandbox.bka.sh/v2/tokenized-checkout/
     token_store=FileTokenStore("/var/lib/myshop/bkash-token.json"),
 )
 # or: client = BkashClient.from_env()  # BKASH_APP_KEY, BKASH_APP_SECRET, BKASH_USERNAME, BKASH_PASSWORD
@@ -52,7 +52,7 @@ payment = client.create_payment(
     amount="2.90",
     merchant_invoice_number="test001",
     callback_url="https://shop.saizul.com/bkash/callback",
-    payer_reference="01770618575",   # optional: pre-fills the wallet number
+    payer_reference="01770618575",  # optional: pre-fills the wallet number
 )
 # store payment.payment_id and payment.signature with the order, then redirect:
 print(payment.bkash_url)
@@ -65,13 +65,14 @@ bKash sends the customer back to `callback_url?paymentID=...&status=success|fail
 ```python
 from bkash import handle_callback
 
+
 # Flask
 @app.get("/bkash/callback")
 def bkash_callback():
     order = Order.by_payment_id(request.args.get("paymentID"))
     outcome = handle_callback(
         client,
-        request.args,                       # Django: request.GET, FastAPI: request.query_params
+        request.args,  # Django: request.GET, FastAPI: request.query_params
         expected_payment_id=order.bkash_payment_id,
         expected_signature=order.bkash_signature,
     )
@@ -79,7 +80,7 @@ def bkash_callback():
         order.mark_paid(trx_id=outcome.payment.trx_id, amount=outcome.payment.amount)
         return redirect("/thank-you")
     if outcome.state == "pending":
-        return render("checking.html")      # query again later; do not create a new payment yet
+        return render("checking.html")  # query again later; do not create a new payment yet
     return render("failed.html", message=outcome.message)
 ```
 
@@ -97,15 +98,20 @@ bkash.callback.CallbackError: callback signature does not match the payment
 
 ```python
 status = client.query_payment("TR0011NaM01uE1789885888970")
-status.transaction_status, status.trx_id          # ('Completed', 'DIK20PG0H4')
+status.transaction_status, status.trx_id  # ('Completed', 'DIK20PG0H4')
 
 trx = client.search_transaction("DIN40PHBFG")
 trx.amount, trx.coupon_amount, trx.max_refundable_amount
 # (Decimal('20.00'), Decimal('4.00'), Decimal('16'))
 
-refund = client.refund(payment_id="TR0011yCZV4Mv1789893403885", trx_id="DIK80PG0SO",
-                       amount=10, sku="PROD9024", reason="Wrong Product Received")
-refund.refund_trx_id, refund.status               # ('DIK50PG0VX', 'Completed')
+refund = client.refund(
+    payment_id="TR0011yCZV4Mv1789893403885",
+    trx_id="DIK80PG0SO",
+    amount=10,
+    sku="PROD9024",
+    reason="Wrong Product Received",
+)
+refund.refund_trx_id, refund.status  # ('DIK50PG0VX', 'Completed')
 
 client.refund_status(payment_id="TR0011yCZV4Mv1789893403885", trx_id="DIK80PG0SO").refunded_total
 # Decimal('15.00')
@@ -118,9 +124,9 @@ from bkash import BkashAPIError, BkashCustomerError, BkashTimeout
 
 try:
     client.refund(payment_id=pid, trx_id=trx, amount=500, sku="SKU1", reason="Customer returned")
-except BkashCustomerError as e:     # wrong PIN, insufficient balance, OTP expired ...
+except BkashCustomerError as e:  # wrong PIN, insufficient balance, OTP expired ...
     show(e.customer_message)
-except BkashTimeout:                # unknown outcome: check refund_status before retrying
+except BkashTimeout:  # unknown outcome: check refund_status before retrying
     ...
 except BkashAPIError as e:
     log.warning("bKash %s (%s): %s", e.code, e.internal_code, e.description)
@@ -137,9 +143,9 @@ from bkash import confirm_ipn, is_trusted_sns_url, parse_ipn
 
 event = parse_ipn(request.body)
 if event.is_subscription and is_trusted_sns_url(event.subscribe_url):
-    urllib.request.urlopen(event.subscribe_url)      # confirm once
+    urllib.request.urlopen(event.subscribe_url)  # confirm once
 elif event.is_payment:
-    trx = confirm_ipn(client, event)                 # Search Transaction + amount check
+    trx = confirm_ipn(client, event)  # Search Transaction + amount check
     Order.by_invoice(event.merchant_invoice_number).mark_paid(trx.trx_id)
 ```
 
