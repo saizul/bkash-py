@@ -1,0 +1,17 @@
+{
+  "trxId": "DIN40PHBFG",
+  "initiationTime": "2026-09-23T16:20:01:000 GMT+0600",
+  "completedTime": "2026-09-23T16:20:01:000 GMT+0600",
+  "transactionType": "bKash Tokenized Checkout via API",
+  "payerAccount": "8801770618575",
+  "transactionStatus": "Completed",
+  "amount": "20.00",
+  "currency": "BDT",
+  "organizationAccount": "01770618567",
+  "serviceFee": "0.00",
+  "payerType": "Customer",
+  "creditedAmount": "20.00",
+  "couponAmount": "4.00",
+  "merchantShareAmount": "0.00",
+  "maxRefundableAmount": "16"
+}

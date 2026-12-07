@@ -1,0 +1,13 @@
+{
+  "originalTrxId": "DIK80PG0SO",
+  "originalTrxAmount": "20",
+  "originalTrxCompletedTime": "2026-09-20T14:39:02:266 GMT+0600",
+  "refundTransactions": [
+    {
+      "refundTrxId": "DIK90PG0TJ",
+      "refundTransactionStatus": "Completed",
+      "refundAmount": "5.00",
+      "completedTime": "2026-09-20T14:46:19:000"
+    }
+  ]
+}
